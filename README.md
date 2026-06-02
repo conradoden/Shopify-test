@@ -77,11 +77,3 @@ shopify app generate extension --template checkout_ui
 - Add more robust postcode-to-region mapping and validation.
 - Add storefront UX polish for skeleton/loading and inline validation.
 
-## Git Identity
-
-I cannot set git config from this environment. Run these once in your terminal:
-
-```bash
-git config user.name "conradoden"
-git config user.email "conradoden418@gmail.com"
-```
