@@ -1,0 +1,53 @@
+.eta-helper {
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  padding: 14px;
+  background: #ffffff;
+  color: #18181b;
+  font-family: inherit;
+}
+
+.eta-helper__title {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.eta-helper__controls {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 12px;
+}
+
+.eta-helper__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.eta-helper__field label {
+  font-size: 12px;
+  color: #52525b;
+}
+
+.eta-helper__field input,
+.eta-helper__field select {
+  width: 100%;
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  background: #fff;
+}
+
+.eta-helper__eta {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.eta-helper__message {
+  margin: 0;
+  font-size: 13px;
+  color: #3f3f46;
+}

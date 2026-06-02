@@ -1,0 +1,91 @@
+{{ 'delivery-eta-returns-helper.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'delivery-eta-returns-helper.js' | asset_url }}" defer></script>
+
+{%- assign selected_variant = product.selected_or_first_available_variant -%}
+{%- assign region_rules_url = 'region-rules.json' | asset_url -%}
+
+<div class="eta-helper" data-delivery-eta-helper>
+  <h3 class="eta-helper__title">{{ block.settings.title }}</h3>
+
+  <div class="eta-helper__controls">
+    <div class="eta-helper__field">
+      <label for="eta-region-{{ block.id }}">Country</label>
+      <select id="eta-region-{{ block.id }}" data-region-code>
+        <option value="PH">Philippines</option>
+        <option value="US">United States</option>
+        <option value="AU">Australia</option>
+        <option value="ROW">Rest of World</option>
+      </select>
+    </div>
+    <div class="eta-helper__field">
+      <label for="eta-postcode-{{ block.id }}">Postcode</label>
+      <input id="eta-postcode-{{ block.id }}" type="text" data-postcode placeholder="Optional" />
+    </div>
+  </div>
+
+  <p class="eta-helper__eta" data-eta-output>Loading ETA...</p>
+  <p class="eta-helper__message" data-region-message></p>
+
+  <script type="application/json" data-eta-payload>
+    {
+      "regionRulesUrl": {{ region_rules_url | json }},
+      "productTags": {{ product.tags | json }},
+      "settings": {
+        "baseLeadTimeDays": {{ block.settings.base_lead_time_days | json }},
+        "preorderExtraDays": {{ block.settings.preorder_extra_days | json }},
+        "cutoffHour": {{ block.settings.cutoff_hour | json }}
+      },
+      "selectedVariantId": {{ selected_variant.id | json }},
+      "variants": [
+        {%- for variant in product.variants -%}
+          {
+            "id": {{ variant.id | json }},
+            "available": {{ variant.available | json }}
+          }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+</div>
+
+{% schema %}
+{
+  "name": "Delivery ETA & Returns Helper",
+  "target": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Delivery ETA & Returns Helper"
+    },
+    {
+      "type": "range",
+      "id": "base_lead_time_days",
+      "label": "Base lead time (days)",
+      "min": 1,
+      "max": 15,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "preorder_extra_days",
+      "label": "Preorder extra days",
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "default": 7
+    },
+    {
+      "type": "range",
+      "id": "cutoff_hour",
+      "label": "Cutoff hour (24h)",
+      "min": 0,
+      "max": 23,
+      "step": 1,
+      "default": 15
+    }
+  ]
+}
+{% endschema %}

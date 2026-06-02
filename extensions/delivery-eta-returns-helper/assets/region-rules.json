@@ -1,0 +1,29 @@
+{
+  "fallbackRegion": "ROW",
+  "regions": {
+    "PH": {
+      "label": "Philippines",
+      "leadTimeOffsetDays": 0,
+      "dateWindowDays": 2,
+      "message": "Standard returns accepted within 7 days of delivery."
+    },
+    "US": {
+      "label": "United States",
+      "leadTimeOffsetDays": 3,
+      "dateWindowDays": 3,
+      "message": "US orders include tracked shipping and 30-day returns."
+    },
+    "AU": {
+      "label": "Australia",
+      "leadTimeOffsetDays": 4,
+      "dateWindowDays": 3,
+      "message": "Australia orders may experience customs processing delays."
+    },
+    "ROW": {
+      "label": "Rest of World",
+      "leadTimeOffsetDays": 6,
+      "dateWindowDays": 4,
+      "message": "International orders vary by destination and carrier."
+    }
+  }
+}
