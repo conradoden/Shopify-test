@@ -1,0 +1,8 @@
+name = "shopify-developer-assessment"
+client_id = "REPLACE_WITH_PARTNER_DASHBOARD_CLIENT_ID"
+application_url = "https://example.com"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = false
+dev_store_url = "REPLACE_WITH_DEV_STORE_URL"
